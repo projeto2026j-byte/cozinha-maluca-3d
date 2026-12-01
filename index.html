@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b2028" />
+  <title>Cozinha Maluca 3D</title>
+</head>
+<body>
+  <div id="app">
+    <div id="hud">
+      <div class="brand"><span class="brand-icon">🍔</span><div><b>COZINHA MALUCA</b><small>RESTAURANTE • TURNO 01</small></div></div>
+      <div class="stats"><div><small>PONTUAÇÃO</small><b id="score">0</b></div><div><small>TEMPO</small><b id="timer">02:00</b></div><div><small>FPS</small><b id="fps">--</b></div></div>
+      <div class="order"><small>PEDIDO ATUAL</small><div id="orderItems">🍞 Pão　🥩 Carne　🧀 Queijo</div><div class="order-progress"><span id="orderProgress"></span></div><small id="orderHint">Prepare e entregue no balcão!</small></div>
+    </div>
+    <div id="crosshair">＋</div>
+    <div id="prompt"></div>
+    <div id="toast"></div>
+    <div id="startScreen" class="overlay"><div class="panel"><div class="hero-emoji">👨‍🍳</div><p class="eyebrow">SIMULADOR DE RESTAURANTE</p><h1>Cozinha <em>Maluca</em> 3D</h1><p>Prepare pedidos, sirva os clientes e mantenha a cozinha funcionando!</p><div class="controls"><span><kbd>W A S D</kbd> Mover</span><span><kbd>MOUSE</kbd> Olhar</span><span><kbd>SHIFT</kbd> Correr</span><span><kbd>E</kbd> Interagir</span><span><kbd>ESC</kbd> Pausar</span></div><button id="startButton">ENTRAR NA COZINHA <b>→</b></button><small class="note">Melhor experiência: computador • Chrome / Edge</small></div></div>
+    <div id="pauseScreen" class="overlay hidden"><div class="panel compact"><h2>Jogo pausado</h2><p>Clique para voltar à cozinha.</p><button id="resumeButton">CONTINUAR</button></div></div>
+    <div id="endScreen" class="overlay hidden"><div class="panel compact"><div class="hero-emoji">⭐</div><h2>Turno encerrado!</h2><p id="finalScore"></p><button id="restartButton">JOGAR NOVAMENTE</button></div></div>
+    <div class="bottom-hint">Explore a cozinha e aproxime-se dos objetos para interagir</div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
