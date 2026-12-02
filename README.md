@@ -1,74 +1,77 @@
 # Cozinha Maluca 3D
 
-A 3D browser game where you run a restaurant floor and kitchen: take orders from customers, cook and
-assemble burgers in the right order, and serve the right table before patience runs out.
+Jogo 3D para navegador em que você cuida do salão e da cozinha de um restaurante: anote os pedidos
+dos clientes, prepare e monte hambúrgueres na ordem certa e sirva a mesa correta antes que a
+paciência deles acabe.
 
-Built with TypeScript, Three.js (WebGPU with WebGL2 fallback) and Vite.
+Feito com TypeScript, Three.js (WebGPU com fallback para WebGL2) e Vite.
 
-## Gameplay
+## Como jogar
 
-1. A customer sits down and shows a **❗** bubble. Walk to the table and press **E** to take the order.
-2. Grab ingredients from the crates on the back counter.
-3. **Patty** goes on the grill, **cheese** and **lettuce** on the cutting board. Do not let the patty burn!
-4. Stack ready ingredients on the plate at the service counter. **Stack order matters.**
-5. Pick up the plate and deliver it to the right table.
+1. Um cliente senta e mostra um balão **❗**. Vá até a mesa e pressione **E** para anotar o pedido.
+2. Pegue os ingredientes nas caixas da bancada dos fundos.
+3. A **carne** vai na chapa; o **queijo** e a **alface** vão na tábua de corte. Não deixe a carne queimar!
+4. Empilhe os ingredientes prontos no prato, no balcão de entrega. **A ordem da pilha importa.**
+5. Pegue o prato e entregue na mesa certa.
 
-Quick deliveries earn tips, consecutive correct orders build a combo multiplier, and every 3 deliveries
-the restaurant moves to a new phase (more customers, new recipes, less patience). Lose all 3 lives
-(angry customers) or run out of time and the shift ends. Reach 500 / 900 / 1400 points for 1–3 stars.
+Entregas rápidas rendem gorjeta, pedidos corretos seguidos aumentam o multiplicador de combo e, a cada
+3 entregas, o restaurante muda de fase (mais clientes, receitas novas e menos paciência). O turno
+termina se você perder as 3 vidas (clientes irritados) ou se o tempo acabar. Alcance 500 / 900 / 1400
+pontos para ganhar de 1 a 3 estrelas.
 
-## Controls
+## Controles
 
-| Input            | Action                                                    |
-| ---------------- | --------------------------------------------------------- |
-| W A S D / Arrows | Move                                                      |
-| Mouse            | Turn and **aim**: the highlighted target is what `E` uses |
-| Shift            | Sprint (limited stamina)                                  |
-| E                | Interact with the aimed crate, station, plate or customer |
-| Q                | Drop whatever you are carrying                            |
-| M                | Mute / unmute                                             |
-| Esc              | Pause                                                     |
+| Entrada         | Ação                                                    |
+| --------------- | ------------------------------------------------------- |
+| W A S D / Setas | Mover                                                   |
+| Mouse           | Girar e **mirar**: o alvo destacado é o que o `E` usa   |
+| Shift           | Correr (fôlego limitado)                                |
+| E               | Interagir com a caixa, estação, prato ou cliente mirado |
+| Q               | Largar o que estiver carregando                         |
+| M               | Ligar / desligar o som                                  |
+| Esc             | Pausar                                                  |
 
-Desktop only (keyboard and mouse with pointer lock).
+Somente para computador (teclado e mouse com captura do ponteiro).
 
-## Getting started
+## Como executar
 
-Requires Node.js 22+.
+Requer Node.js 22 ou superior.
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run dev:host   # same, exposed on the local network
+npm run dev:host   # igual, mas acessível na rede local
 ```
 
-Append `?debug` to the URL to show the FPS counter.
+Adicione `?debug` ao endereço para mostrar o contador de FPS.
 
 ## Scripts
 
-| Script                            | Purpose                     |
-| --------------------------------- | --------------------------- |
-| `npm run build`                   | Type-check and build `dist` |
-| `npm test`                        | Unit tests (Vitest)         |
-| `npm run lint`                    | ESLint                      |
-| `npm run format` / `format:check` | Prettier                    |
+| Script                            | Função                                  |
+| --------------------------------- | --------------------------------------- |
+| `npm run build`                   | Verifica os tipos e gera a pasta `dist` |
+| `npm test`                        | Testes unitários (Vitest)               |
+| `npm run lint`                    | ESLint                                  |
+| `npm run format` / `format:check` | Prettier                                |
 
-CI runs lint, format check, tests and build on every push and pull request; `main` is deployed to
-GitHub Pages by `.github/workflows/pages.yml` (enable Pages with the "GitHub Actions" source).
+O CI executa lint, verificação de formatação, testes e build a cada push e pull request. A branch
+`main` é publicada no GitHub Pages pelo workflow `.github/workflows/pages.yml` (ative o Pages com a
+fonte "GitHub Actions").
 
-## Project structure
+## Estrutura do projeto
 
 ```
 src/
-  logic/       Pure game rules, no Three.js: recipes, cooking, restaurant, interactions (tested)
-  game/        Game loop, player, input
-  view/        Three.js scene: world layout, meshes, camera rig, particles, renderer
-  characters/  Customer visuals and walking
-  audio/       Procedural Web Audio sound effects and music (no asset files)
-  ui/          HUD (all DOM access)
+  logic/       Regras puras do jogo, sem Three.js: receitas, cozinha, restaurante, interações (testadas)
+  game/        Loop do jogo, jogador, entrada
+  view/        Cena Three.js: layout do mundo, malhas, câmera, partículas, renderizador
+  characters/  Visual e movimento dos clientes
+  audio/       Efeitos e música procedurais com Web Audio (sem arquivos de som)
+  ui/          HUD (todo o acesso ao DOM)
 ```
 
-## Roadmap
+## Próximos passos
 
-- Gamepad support and key remapping
-- Screenshots / GIF and a hosted demo
-- More recipes, stations (fryer, drinks) and layout changes per phase
+- Suporte a controle (gamepad) e remapeamento de teclas
+- Capturas de tela / GIF e demo publicada
+- Mais receitas, estações (fritadeira, bebidas) e mudanças de layout por fase
